@@ -116,11 +116,11 @@ The repository includes local runtime files such as `.env`, `users.db`, uploads,
 
 ## Screenshots
 
-### Login / Signup
-![Login and Signup](screenshots/image.png)
+### Signup
+![Signup](screenshots/image.png)
 
-### AI Assistant Interface
+### AI Assistant Chat Interface Interface
 ![ClaudeX Assistant](screenshots/image1.png)
 
-### Chat Interface
-![Chat Interface](screenshots/image2.png)
+### Login
+![Login](screenshots/image2.png)
