@@ -113,3 +113,14 @@ JavaScript and Python syntax checks passed. Mocked tests passed for the recordin
 ## Keep local data private
 
 The repository includes local runtime files such as `.env`, `users.db`, uploads, and logs. They should remain untracked; see `.gitignore` before publishing the project.
+
+## Screenshots
+
+### Login / Signup
+![Login and Signup](screenshots/image.png)
+
+### AI Assistant Interface
+![ClaudeX Assistant](screenshots/image1.png)
+
+### Chat Interface
+![Chat Interface](screenshots/image2.png)
