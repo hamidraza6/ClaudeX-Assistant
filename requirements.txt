@@ -1,0 +1,5 @@
+Flask
+flask-cors
+google-genai>=2.25.0
+python-dotenv
+Werkzeug

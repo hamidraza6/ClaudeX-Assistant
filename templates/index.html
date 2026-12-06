@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description"
+        content="ClaudeX - Your Smart AI Assistant powered by Gemini. Chat, upload images, and generate content.">
+    <title>ClaudeX - Your Smart AI Assistant</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;800&family=Inter:wght@300;400;500;700&display=swap"
+        rel="stylesheet">
+    <script src="https://unpkg.com/lucide@latest"></script>
+</head>
+
+<body class="dark-theme">
+    <!-- Auth Interface -->
+    <div id="auth-container" class="fade-in">
+        <div class="auth-card glass">
+            <div class="brand">
+                <span class="sparkle">✨</span> ClaudeX Assistant
+            </div>
+            <h2>Welcome Back</h2>
+            <div id="login-form">
+                <input type="text" id="login-username" placeholder="Username" class="glass-input"
+                    onkeypress="if(event.key==='Enter') document.getElementById('login-password').focus()">
+                <input type="password" id="login-password" placeholder="Password" class="glass-input"
+                    onkeypress="if(event.key==='Enter') handleLogin()">
+                <button onclick="handleLogin()" class="primary-btn" id="login-btn">Login</button>
+                <p class="toggle-auth">Don't have an account? <span onclick="toggleAuth()">Sign Up</span></p>
+            </div>
+            <div id="signup-form" style="display: none;">
+                <input type="text" id="signup-username" placeholder="Username" class="glass-input">
+                <input type="email" id="signup-email" placeholder="Email" class="glass-input">
+                <input type="password" id="signup-password" placeholder="Password" class="glass-input"
+                    onkeypress="if(event.key==='Enter') handleSignup()">
+                <button onclick="handleSignup()" class="primary-btn" id="signup-btn">Create Account</button>
+                <p class="toggle-auth">Already have an account? <span onclick="toggleAuth()">Login</span></p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Main App Interface (Hidden by default) -->
+    <div id="app-container" style="display: none;">
+        <aside class="sidebar glass">
+            <div class="sidebar-header">
+                <span class="sparkle">✨</span> ClaudeX Assistant
+            </div>
+            <div class="sidebar-section">
+                <p class="section-title">AI Persona</p>
+                <select id="tone-selector" class="glass-select" onchange="updateSettings()">
+                    <option value="Professional">Professional</option>
+                    <option value="Friendly">Friendly</option>
+                    <option value="Humorous">Humorous</option>
+                    <option value="Brief">Brief</option>
+                </select>
+            </div>
+            <div class="sidebar-section">
+                <p class="section-title">Chat History</p>
+                <div id="history-list" class="history-container">
+                    <!-- History items will be injected here -->
+                    <p class="no-history">No past conversations</p>
+                </div>
+            </div>
+            <div class="sidebar-footer">
+                <button onclick="handleLogout()" class="secondary-btn" id="logout-btn">Logout</button>
+            </div>
+        </aside>
+
+        <main class="chat-main">
+            <header class="chat-header glass">
+                <div class="user-info">
+                    <p id="display-username">Username</p>
+                    <span class="status-dot online"></span>
+                </div>
+            </header>
+
+            <div id="chat-messages" class="messages-container">
+                <!-- Messages will be injected here -->
+                <div class="msg ai glass-msg">
+                    <p>Hello! I'm ClaudeX Assistant. How can I help you today? You can now upload images 🖼️ or ask me to "generate
+                        [prompt]"! ✨</p>
+                </div>
+            </div>
+
+            <!-- Voice Recording Overlay -->
+            <div id="voice-overlay" class="voice-overlay">
+                <div class="voice-overlay-content">
+                    <div class="voice-wave-container">
+                        <div class="voice-wave">
+                            <span></span><span></span><span></span><span></span><span></span>
+                        </div>
+                    </div>
+                    <p class="voice-status-text">Listening...</p>
+                    <button onclick="stopVoiceRecording(true)" class="voice-stop-btn" id="voice-stop-btn">
+                        <i data-lucide="square"></i>
+                        Stop
+                    </button>
+                </div>
+            </div>
+
+            <div class="input-area glass">
+                <div id="preview-container" class="preview-container" style="display: none;">
+                    <img id="file-preview" src="" alt="Preview">
+                    <button onclick="clearPreview()" class="clear-preview" id="clear-preview-btn">×</button>
+                </div>
+                <div class="input-container">
+                    <input type="file" id="file-input" style="display:none" onchange="handleFileSelect(event)">
+                    <button onclick="document.getElementById('file-input').click()" class="icon-btn" id="attach-btn"
+                        title="Attach file">
+                        <i data-lucide="paperclip"></i>
+                    </button>
+                    <input type="text" id="user-input" placeholder="Ask ClaudeX Assistant"
+                        onkeypress="if(event.key==='Enter') sendMessage()" autocomplete="off">
+                    <button id="input-mic-btn" onclick="toggleInputVoice()" class="icon-btn mic-btn"
+                        title="Voice input">
+                        <i data-lucide="mic"></i>
+                    </button>
+                    <button onclick="sendMessage()" class="send-btn" id="send-msg-btn" title="Send message">
+                        <i data-lucide="send"></i>
+                    </button>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <script src="{{ url_for('static', filename='script.js', v='voice-fix-7') }}"></script>
+    <script>
+        lucide.createIcons();
+    </script>
+</body>
+
+</html>
